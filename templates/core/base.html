@@ -1,0 +1,80 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Blood Donation Management{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-danger sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{% url 'home' %}">Blood Donation</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                <li class="nav-item"><a class="nav-link" href="{% url 'donor_search' %}">Find Donors</a></li>
+                {% if user.is_authenticated %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a></li>
+                    {% if user.donor_profile %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'donor_profile' %}">Profile</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'donor_history' %}">History</a></li>
+                    {% endif %}
+                    {% if user.patient_profile %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'request_blood' %}">Request Blood</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'my_requests' %}">My Requests</a></li>
+                    {% endif %}
+                    {% if user.is_staff %}
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Admin Panel</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="{% url 'manage_stock' %}">Blood Stock</a></li>
+                                <li><a class="dropdown-item" href="{% url 'manage_requests' %}">Requests</a></li>
+                                <li><a class="dropdown-item" href="{% url 'record_donation' %}">Record Donation</a></li>
+                                <li><a class="dropdown-item" href="/admin/">Django Admin</a></li>
+                            </ul>
+                        </li>
+                    {% endif %}
+                    <li class="nav-item">
+                        <form action="{% url 'logout' %}" method="post">
+                            {% csrf_token %}
+                            <button class="btn btn-light btn-sm" type="submit">Logout</button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Login</a></li>
+                    <li class="nav-item"><a class="btn btn-light btn-sm" href="{% url 'donor_register' %}">Become Donor</a></li>
+                    <li class="nav-item"><a class="btn btn-outline-light btn-sm" href="{% url 'patient_register' %}">Patient Signup</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main>
+    {% if messages %}
+        <div class="container mt-3">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="py-4 mt-5 border-top bg-white">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2 small text-muted">
+        <span>Blood Donation Management System</span>
+        <span>Built with Django, Bootstrap and SQLite</span>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

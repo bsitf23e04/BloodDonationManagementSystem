@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<section class="container py-5">
+    <div class="form-shell">
+        <h1 class="h3 mb-3">Login</h1>
+        <form method="post">
+            {% csrf_token %}
+            {% include 'core/form_snippet.html' with form=form %}
+            <button class="btn btn-danger w-100" type="submit">Login</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

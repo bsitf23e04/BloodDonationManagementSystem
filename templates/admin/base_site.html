@@ -1,0 +1,19 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | Blood Donation Admin{% endblock %}
+
+{% block branding %}
+<div class="bd-admin-brand">
+    <span class="bd-admin-mark">BD</span>
+    <div>
+        <h1 id="site-name"><a href="{% url 'admin:index' %}">Blood Donation Admin</a></h1>
+        <p>Donors, patients, stock and requests</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}

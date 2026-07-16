@@ -1,0 +1,51 @@
+{% extends 'core/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="container py-4">
+    <h1 class="h2 mb-4">Dashboard</h1>
+    <div class="row g-3">
+        <div class="col-sm-6 col-lg-3"><div class="metric"><span>Total Donors</span><strong>{{ total_donors }}</strong></div></div>
+        <div class="col-sm-6 col-lg-3"><div class="metric"><span>Total Requests</span><strong>{{ total_requests }}</strong></div></div>
+        <div class="col-sm-6 col-lg-3"><div class="metric"><span>Blood Units</span><strong>{{ blood_units }}</strong></div></div>
+        <div class="col-sm-6 col-lg-3"><div class="metric"><span>Pending Requests</span><strong>{{ pending_requests }}</strong></div></div>
+    </div>
+
+    <div class="row g-4 mt-2">
+        <div class="col-lg-5">
+            <div class="section-box">
+                <h2 class="h5">Blood Stock</h2>
+                <div class="row g-2 mt-2">
+                    {% for stock in stocks %}
+                        <div class="col-6"><div class="stock-pill"><b>{{ stock.blood_group }}</b><span>{{ stock.units_available }} units</span></div></div>
+                    {% empty %}
+                        <p class="text-muted">No stock added yet.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-7">
+            <div class="section-box">
+                <h2 class="h5">Recent Requests</h2>
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead><tr><th>Patient</th><th>Group</th><th>Qty</th><th>Level</th><th>Status</th></tr></thead>
+                        <tbody>
+                        {% for item in recent_requests %}
+                            <tr>
+                                <td>{{ item.patient.full_name }}</td>
+                                <td>{{ item.required_blood_group }}</td>
+                                <td>{{ item.quantity }}</td>
+                                <td>{{ item.emergency_level }}</td>
+                                <td><span class="badge text-bg-secondary">{{ item.status }}</span></td>
+                            </tr>
+                        {% empty %}
+                            <tr><td colspan="5" class="text-muted">No requests yet.</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

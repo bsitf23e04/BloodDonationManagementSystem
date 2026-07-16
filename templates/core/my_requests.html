@@ -1,0 +1,26 @@
+{% extends 'core/base.html' %}
+{% block title %}My Requests{% endblock %}
+{% block content %}
+<section class="container py-4">
+    <h1 class="h3 mb-3">My Blood Requests</h1>
+    <div class="table-responsive section-box">
+        <table class="table align-middle">
+            <thead><tr><th>Date</th><th>Group</th><th>Qty</th><th>Hospital</th><th>Level</th><th>Status</th></tr></thead>
+            <tbody>
+            {% for item in requests %}
+                <tr>
+                    <td>{{ item.created_at|date:'M d, Y' }}</td>
+                    <td>{{ item.required_blood_group }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item.hospital_name }}</td>
+                    <td>{{ item.emergency_level }}</td>
+                    <td><span class="badge text-bg-secondary">{{ item.status }}</span></td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="6" class="text-muted">No requests submitted yet.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

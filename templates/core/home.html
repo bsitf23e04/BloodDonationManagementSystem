@@ -1,0 +1,62 @@
+{% extends 'core/base.html' %}
+{% block title %}Home - Blood Donation Management{% endblock %}
+{% block content %}
+<section class="hero-band">
+    <div class="container py-5">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <p class="text-uppercase fw-semibold small mb-2">Emergency blood support</p>
+                <h1 class="display-5 fw-bold">Connect donors, patients and hospitals faster.</h1>
+                <p class="lead mt-3">Manage donor registration, patient requests, blood stock and donation history from one simple Django system.</p>
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <a href="{% url 'donor_register' %}" class="btn btn-light btn-lg">Register as Donor</a>
+                    <a href="{% url 'patient_register' %}" class="btn btn-outline-light btn-lg">Request Blood</a>
+                    <a href="{% url 'donor_search' %}" class="btn btn-dark btn-lg">Find Donors</a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="stats-panel">
+                    <div><strong>{{ total_donors }}</strong><span>Total Donors</span></div>
+                    <div><strong>{{ available_donors }}</strong><span>Available Donors</span></div>
+                    <div><strong>{{ blood_units }}</strong><span>Blood Units</span></div>
+                    <div><strong>{{ pending_requests }}</strong><span>Pending Requests</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="feature-card">
+                <h3>Donor Management</h3>
+                <p>Store blood group, city, phone, availability and donation dates.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card">
+                <h3>Blood Requests</h3>
+                <p>Patients submit emergency requests and track approval status.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card">
+                <h3>Admin Dashboard</h3>
+                <p>Approve requests, update stock and record donation history.</p>
+            </div>
+        </div>
+    </div>
+    {% if notifications %}
+        <h2 class="h4 mt-5">Emergency Alerts</h2>
+        <div class="list-group mt-3">
+            {% for notification in notifications %}
+                <div class="list-group-item">
+                    <div class="fw-semibold">{{ notification.title }}</div>
+                    <div class="text-muted">{{ notification.message }}</div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

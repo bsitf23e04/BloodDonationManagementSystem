@@ -1,0 +1,17 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ role }} Registration{% endblock %}
+{% block content %}
+<section class="container py-5">
+    <div class="form-shell">
+        <h1 class="h3 mb-3">{{ role }} Registration</h1>
+        <form method="post">
+            {% csrf_token %}
+            <h2 class="h6 text-uppercase text-muted">Login Details</h2>
+            {% include 'core/form_snippet.html' with form=user_form %}
+            <h2 class="h6 text-uppercase text-muted mt-4">Profile Details</h2>
+            {% include 'core/form_snippet.html' with form=profile_form %}
+            <button class="btn btn-danger w-100" type="submit">Create Account</button>
+        </form>
+    </div>
+</section>
+{% endblock %}
